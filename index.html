@@ -635,12 +635,6 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
       </div>
       <p class="note" style="margin-bottom:26px">The side that wins is the one that changed the most minds, not the one that started ahead. Every result in the <a href="#" data-goto="archive" style="color:var(--gold-dk);text-decoration:underline;text-underline-offset:2px">archive</a> is scored that way.</p>
 
-      <div class="stats">
-        <div class="stat"><div class="v tn" id="statChapters">—</div><div class="l">Active chapters</div></div>
-        <div class="stat"><div class="v tn" id="statMembers">—</div><div class="l">Members nationwide</div></div>
-        <div class="stat"><div class="v tn" id="statDebates">—</div><div class="l">Debates held</div></div>
-      </div>
-
       <div class="joincta" id="homeJoin">
         <div>
           <div class="jt">Debate with us.</div>
@@ -1372,14 +1366,6 @@ async function loadChapters(){
   try{ if(window.d3&&window.topojson) renderMap(); else mapFail() }catch(e){ mapFail() }
 }
 function isPendingChapter(){ return !!(profile&&PENDING_CHAPTER_ID&&profile.chapter_id===PENDING_CHAPTER_ID); }
-
-async function loadStats(){
-  const {data,error}=await sb.from('public_stats').select('*').single();
-  if(error){console.error('public_stats view missing — run supabase/migration_2_stats.sql',error);return}
-  $('statChapters').textContent=data.active_chapters;
-  $('statMembers').textContent=data.total_members;
-  $('statDebates').textContent=data.debates_held;
-}
 
 async function loadProfile(userId){
   const {data,error}=await sb.from('profiles').select('*').eq('id',userId).single();
@@ -2715,7 +2701,6 @@ async function loadReports(){
 
 fillDates();buildList();paint();buildEd();buildSettings();applySettings();applyAuth();
 loadChapters().then(()=>refreshSession()).catch(err=>console.error('Supabase not reachable yet — check config.js',err));
-loadStats();
 </script>
 </body>
 </html>
